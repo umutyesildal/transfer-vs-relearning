@@ -1,11 +1,11 @@
 schema_version: 1
-as_of: "2026-08-23"
+as_of: "2026-09-05"
 project: transfer-vs-relearning
 
 repository:
   layout: monorepo_v1
-  branch: agent/m1-pipeline-repair
-  status: m0_complete_m1_training_complete_eval_v2_contract_awaiting_authorization
+  branch: agent/m2-three-model-vngrs-d0
+  status: m2_evaluation_complete_63_of_63_bootstrap_correction_published_on_hu
   published: true
   main_cutover_completed: true
   publication_authorized: false
@@ -33,9 +33,9 @@ repository:
   hu_checkouts:
     active_monorepo:
       path: /vol/tmp2/yesildau/transfer-vs-relearning-monorepo-v1
-      branch: agent/m0-evaluation
+      branch: agent/m2-three-model-vngrs-d0
       sync_mode: git_pull_ff_only
-      dependency_commit_verified: c3f3c30a31855de920eb268b74bc94d71e9c246d
+      dependency_commit_verified: b56306bf265b10a15aa7bbe76cd7fffa7b700024
       clean_at_verification: true
     legacy_checkout:
       path: /vol/fob-vol6/mi25/yesildau/transfer-vs-relearning
@@ -66,7 +66,7 @@ repository:
     method: fast_forward_only
     migration_branch_published: true
     eval_harness_branch_published: true
-    current_main_head: 9054392bdc17f1f4b6453f03b83a2d93ace297ac
+    current_main_head: 403c437d3919b80468f7c6722ab3e58218c9b226
     remote_agents_directory_verified: true
     remote_reachable_blob_count_gte_10_mib: 0
   history_sanitization:
@@ -103,9 +103,9 @@ scientific_design:
 
 readiness:
   evaluation_contract: frozen
-  corpus_contract: not_frozen
+  corpus_contract: oscar_phase2_evidence_complete
   m1_training_contract: frozen_executed_complete
-  m2_training_contract: not_frozen
+  m2_training_contract: one_gpu_relocation_authorized_submitted_once_task0_running
   ready_to_measure: true
   ready_to_train: false
   selected_primary_model: null
@@ -255,13 +255,629 @@ stage_readiness:
       - terminal_family_complete_no_duplicate_submission
   m2_training:
     corpus_contract_ready: false
+    corpus_contract_status: phase2_v1a_executed_pass_d0_evidence_complete
+    corpus_contract: documentation/contracts/corpora/vngrs-m2-oscar-phase2-evidence-v1a.md
+    corpus_contract_sha256: a2a362768d894465faf0c621dc89e04cfcea6bb85e58d7aa0e16beb28713f3d0
+    corpus_config: configs/corpora/vngrs_m2_oscar_phase2_evidence_v1a.yaml
+    corpus_config_sha256: a783260a8e00f476455ab7695dd9b0f1a2a2ba6ca7188faf7d001f804e57c26a
+    matched_training_plan: documentation/191_M2_MATCHED_THREE_MODEL_OSCAR_TRAINING_AND_MEASUREMENT_PLAN_TR.md
+    matched_training_plan_sha256: 295b4a68402e0ba010860475f2395238e9a6978649372b0b02a494459f1c3fb0
+    matched_training_plan_status: design_frozen_non_executable
+    matched_training_plan_config: configs/training/m2_matched_three_model_oscar_plan_v1.yaml
+    matched_training_plan_config_sha256: 2c8d3aae2a631dc8e1eb7c8bcaccb4dcb300ad3a84d62875520fd62facc94494
+    matched_training_target_tokens_per_arm: 49938432
+    matched_training_target_blocks_per_arm: 97536
+    matched_training_sequence_length: 512
+    matched_training_optimizer_updates: 762
+    matched_training_factual_replacement_blocks: 976
+    matched_training_primary_endpoint_update: 762
+    matched_training_dense_eval_updates: [0, 76, 152, 229, 305, 381, 457, 533, 610, 686, 762]
+    matched_training_full_eval_updates: [0, 381, 762]
+    exact_block_materialization_contract: documentation/contracts/corpora/vngrs-m2-oscar-exact-block-materialization-v1.md
+    exact_block_materialization_contract_sha256: f8abbd417e7dd82f524c3691872bb40c4efb9a1988f1920ad363bd1c6cd4dc1c
+    exact_block_materialization_config: configs/corpora/vngrs_m2_oscar_exact_blocks_v1.yaml
+    exact_block_materialization_config_sha256: d476b8f5f38d972d9c8d075c3af910a1355b3272c65255dd91787058f64f42ec
+    exact_block_materialization_status: consumed_terminal_partial_before_block_publication
+    exact_block_materialization_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_exact_blocks_v1
+    exact_block_materialization_job: "481990"
+    exact_block_materialization_partition: longrun
+    exact_block_materialization_node: gruenau3
+    exact_block_materialization_result_record: documentation/195_M2_OSCAR_EXACT_BLOCK_MATERIALIZATION_EXECUTION_RESULT_AND_GATE_TR.md
+    exact_block_materialization_result_record_sha256: fa72a830ad6267c8a4b3bf59464922961ca5768710488a3d7f1566e38809a92e
+    exact_block_materialization_partial_files: 1
+    exact_block_materialization_partial_root_bytes: 114186
+    exact_block_materialization_fact_rows: 250
+    exact_block_materialization_fact_sha256: 784f78a5a182c329b4b995ee1a97c580da994059a18b1f9702ec657569ccbfec
+    exact_block_materialization_block_files: 0
+    exact_block_materialization_terminal_manifest_present: false
+    exact_block_materialization_failure: unresolved_operational_failure_after_fact_registry_before_first_role_publication
+    exact_block_materialization_resubmission_authorized: false
+    exact_block_recovery_contract: documentation/contracts/corpora/vngrs-m2-oscar-exact-block-materialization-recovery-v1.md
+    exact_block_recovery_contract_sha256: d49a221a7b1f8b02682330b4d46762cc57140023a5426f0f5ad77b4d10f8e0d9
+    exact_block_recovery_config: configs/corpora/vngrs_m2_oscar_exact_blocks_recovery_v1.yaml
+    exact_block_recovery_config_sha256: 8877a8718fff3ee906bad9b5f51a778ec0f32a4ea9f9b39b5149df9d2d81543e
+    exact_block_recovery_record: documentation/196_M2_OSCAR_EXACT_BLOCK_FAIL_PERSISTENT_RECOVERY_PREPARATION_TR.md
+    exact_block_recovery_record_sha256: 9e964b11ba88dbcbf9bebe398046c19df5a18b682e253991f6a957adb4c5239d
+    exact_block_recovery_status: frozen_unexecuted_cpu_only
+    exact_block_recovery_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_exact_blocks_recovery_v1
+    exact_block_recovery_memory_mode: release_non_oscar_then_stream_sibling_files
+    exact_block_recovery_failure_evidence: persistent_progress_exception_slurm_logs_time_v_and_exit_audit
+    exact_block_recovery_compatible_tests: 20
+    exact_block_recovery_execution_authorized: false
+    exact_block_recovery_automatic_retry_authorized: false
+    exact_block_recovery_active_job: "482007"
+    exact_block_recovery_active_job_state: terminal_blocked_adapter_eos_interface
+    exact_block_recovery_active_job_cpus: 8
+    exact_block_recovery_active_job_memory: 128G
+    exact_block_recovery_4cpu_relocation_contract: documentation/contracts/corpora/vngrs-m2-oscar-exact-block-materialization-recovery-4cpu-relocation-v1.md
+    exact_block_recovery_4cpu_relocation_contract_sha256: 29b95dedc826c43e833d4332fe2a8756907436fe1f2a3981d5daf602ddf35413
+    exact_block_recovery_4cpu_relocation_config: configs/corpora/vngrs_m2_oscar_exact_blocks_recovery_4cpu_v1.yaml
+    exact_block_recovery_4cpu_relocation_config_sha256: 3b295a23bb1051adf66e45d3a2151941c972b2ce50c16161274632ec57122ac2
+    exact_block_recovery_4cpu_relocation_record: documentation/197_M2_OSCAR_RECOVERY_4CPU_CONDITIONAL_RELOCATION_PREPARATION_TR.md
+    exact_block_recovery_4cpu_relocation_record_sha256: 104769ef8a67f94540827c70425378afd66c7c1abf6472c95851c0f9bb09a2e1
+    exact_block_recovery_4cpu_relocation_status: frozen_unexecuted_conditional_pending_only
+    exact_block_recovery_4cpu_relocation_execution_authorized: false
+    exact_block_recovery_job_482007_result: documentation/198_M2_OSCAR_FAIL_PERSISTENT_RECOVERY_EXECUTION_RESULT_AND_GATE_TR.md
+    exact_block_recovery_job_482007_stage: olmo_stream_train_blocks_before_block_publication
+    exact_block_recovery_job_482007_exception: FrozenTokenizerAdapter_missing_direct_eos_token_id
+    exact_block_recovery_job_482007_max_rss_kib: 32807744
+    exact_block_recovery_job_482007_elapsed: "00:14:23.19"
+    exact_block_recovery_job_482007_files: 8
+    exact_block_recovery_job_482007_root_bytes: 123392
+    exact_block_recovery_job_482007_block_files: 0
+    exact_block_recovery_job_482007_manifest_present: false
+    exact_block_recovery_4cpu_relocation_eligibility: ineligible_job_terminal_before_decision
+    exact_block_recovery_job_482007_result_sha256: 6fa761fe2b5d590678010ba28019b15c5bf7c855315f572ed0c856a3fc607423
+    exact_block_adapter_repair_contract: documentation/contracts/corpora/vngrs-m2-oscar-exact-block-materialization-adapter-repair-v1.md
+    exact_block_adapter_repair_contract_sha256: 711deae9853287f9eeea62f35cc397a27a9c3ae3c3f8bbf2f65a8637d647508f
+    exact_block_adapter_repair_record: documentation/199_M2_OSCAR_ADAPTER_INTERFACE_REPAIR_PREPARATION_TR.md
+    exact_block_adapter_repair_status: executed_once_pass_exact_three_model_blocks_materialized
+    exact_block_adapter_repair_root: /vol/tmp2/yesildau/vngrs_m2_oscar_exact_blocks_adapter_repair_v1
+    exact_block_adapter_repair_resources: 4cpu_64g_6h_cpu_only
+    exact_block_adapter_repair_execution_authorized: consumed
+    exact_block_adapter_repair_job: "482027"
+    exact_block_adapter_repair_result: documentation/200_M2_OSCAR_EXACT_BLOCK_ADAPTER_REPAIR_EXECUTION_RESULT_AND_GATE_TR.md
+    exact_block_adapter_repair_result_sha256: 65af0ee838917615ed0f50e1a97da9dbeed9a712b6681e9ebd4c5a03a16767d4
+    exact_block_adapter_repair_root_files: 21
+    exact_block_adapter_repair_root_bytes: 2736458613
+    exact_block_adapter_repair_manifest_sha256: 68dd7ca18d794c09ce3e1b1aa8b2b4b9f6ddb175195959b24b0103c7ea65dd63
+    exact_block_adapter_repair_final_audit_sha256: 7475686c16d8aff55acfa18154cd5b6e686ee7aa1083547e28b6657f1c1b70a6
+    exact_block_adapter_repair_terminal_status: EXACT_THREE_MODEL_M2_BLOCKS_MATERIALIZED
+    exact_block_adapter_repair_peak_rss_kib: 32820872
+    exact_block_adapter_repair_wall_time: "00:16:53.50"
+    training_readiness_evidence_contract: documentation/contracts/training/vngrs-m2-oscar-training-readiness-evidence-v1.md
+    training_readiness_evidence_contract_sha256: 071252e2c1477f4fbc5e7d132a2bc0f418f2e51ee57120641f7de57bbcec1168
+    training_readiness_evidence_record: documentation/201_M2_OSCAR_TRAINING_READINESS_EVIDENCE_PREPARATION_TR.md
+    training_readiness_evidence_status: executed_once_terminal_schema_block_job_482035
+    training_readiness_evidence_root: /vol/tmp2/yesildau/vngrs_m2_oscar_training_readiness_evidence_v1
+    training_readiness_evidence_execution_authorized: consumed
+    training_readiness_evidence_v1_result: documentation/202_M2_OSCAR_TRAINING_READINESS_EVIDENCE_V1_EXECUTION_RESULT_TR.md
+    training_readiness_evidence_v1_result_sha256: 78ed56555669334fbce5af420acde3afc10deb6033aec700042fae24caaf1a1c
+    training_readiness_evidence_v1_root_files: 5
+    training_readiness_evidence_v1_root_bytes: 14971
+    training_readiness_evidence_v1a_contract: documentation/contracts/training/vngrs-m2-oscar-training-readiness-evidence-v1a.md
+    training_readiness_evidence_v1a_contract_sha256: 6daa783f057503df8df43ad52fb1d53f62fc0453068f7020bb4f35139a45deaf
+    training_readiness_evidence_v1a_record: documentation/203_M2_OSCAR_TRAINING_READINESS_EVIDENCE_V1A_REPAIR_PREPARATION_TR.md
+    training_readiness_evidence_v1a_status: executed_once_pass_job_482040_awaiting_fact_review_and_gpu_smoke
+    training_readiness_evidence_v1a_execution_authorized: consumed
+    training_readiness_evidence_v1a_job: "482040"
+    training_readiness_evidence_v1a_root: /vol/tmp2/yesildau/vngrs_m2_oscar_training_readiness_evidence_retry_v1
+    training_readiness_evidence_v1a_root_files: 19
+    training_readiness_evidence_v1a_root_bytes: 115800
+    training_readiness_evidence_v1a_final_status: EVIDENCE_PREPARED_AWAITING_FACT_REVIEW_AND_GPU_SMOKE
+    training_readiness_evidence_v1a_final_audit_sha256: d8cd44eae03ec1c5b5eea334bf94506417730c30f44dfbfbf6df2bf60a144fc8
+    training_readiness_evidence_v1a_evidence_manifest_sha256: 378c5b99324f520b2030886fabd4225c82c7703fff57fb6417450f966617946f
+    training_readiness_evidence_v1a_result: documentation/204_M2_OSCAR_TRAINING_READINESS_V1A_EXECUTION_RESULT_AND_GATE_TR.md
+    training_readiness_evidence_v1a_result_sha256: 36857fae3d2d1d31916f08a55dc2378311fdcfdf1ad733c494ad4fd385ec6b7b
+    training_readiness_evidence_v1a_review_handoff: artifacts/corpora/vngrs_m2_training_readiness_review_v1
+    training_readiness_evidence_v1a_review_packet_rows: 250
+    training_readiness_evidence_v1a_review_handoff_bytes: 68733
+    fact_review_validator: scripts/m2/validate_m2_fact_review_decisions.py
+    fact_review_validator_sha256: 8716155fc16e42c6b684b35ca6ef1f53f7b2b0b5fc14eda7e3f0a545c2844d95
+    fact_review_validator_status: corrected_registry_review_pass_250_of_250
+    corrected_fact_registry: artifacts/corpora/vngrs_m2_fact_registry_correction_v1/generated_v2/branch_b_turkish_facts_corrected.jsonl
+    original_fact_review_decisions: artifacts/corpora/vngrs_m2_fact_registry_correction_v1/human_review_decisions_original_784f78a5a182.jsonl
+    original_fact_review_decisions_sha256: 9e0757f37fb44620e15cdf870b3d22286e37a5546249ea29f827bdc139f46385
+    corrected_fact_registry_sha256: 46a1071d228758013d73fae4ab3925538523eb338001e00bde9d5fe178f1c4a2
+    corrected_fact_review_packet_sha256: 7dea022ba728d0b2aab3a43b5e1074eda18686cf56666e9f87246607760fbccf
+    corrected_fact_review_decisions_sha256: 3af9fa0356392ea55a99b962a61453385cbefbb16231ef510c781c12863045e4
+    corrected_fact_review_validation_sha256: a5e4f04a567de98f85674e8c58e13effe85753738d5de931704e41a153ec20b1
+    corrected_fact_review_status: M2_FACT_REVIEW_PASS_250_usable
+    fact_translation_repair_contract: documentation/contracts/corpora/vngrs-m2-oscar-fact-translation-repair-v1.md
+    fact_translation_repair_contract_sha256: b02a1970b540cd3e0fdd0202cd174bd66a4f90baf5c1204f2b8fbeaf15a94992
+    fact_translation_repair_record: documentation/206_M2_OSCAR_FACT_TRANSLATION_CORRECTION_AND_BLOCK_REPAIR_PREPARATION_TR.md
+    fact_translation_repair_record_sha256: 5f4800dd0db0a039d03cdd45cc01854186d716e0f87377743514e61feaea3994
+    fact_translation_repair_status: consumed_test_only_invalid_cpu_partition_zero_real_jobs
+    fact_translation_repair_first_root: /vol/tmp2/yesildau/vngrs_m2_oscar_fact_translation_repair_v1
+    fact_translation_repair_first_root_files: 1
+    fact_translation_repair_submission_state_sha256: c65c87e404e287c7925752e7ddd250f7795517c2d2f2d5aa22fdf7ee27d29556
+    fact_translation_repair_v1a_contract: documentation/contracts/corpora/vngrs-m2-oscar-fact-translation-repair-v1a.md
+    fact_translation_repair_v1a_contract_sha256: 067a370fa046df01a0fef9ac52556bc79c04f7c2d1add58ce40e735015d44ca1
+    fact_translation_repair_v1a_record: documentation/207_M2_OSCAR_FACT_TRANSLATION_REPAIR_V1_TEST_ONLY_FAILURE_AND_V1A_PREPARATION_TR.md
+    fact_translation_repair_v1a_record_sha256: 938659941010a6d25727751c7fe65fa8eb3d2954f639d2ffc9867bceda34036d
+    fact_translation_repair_v1a_status: consumed_job_482057_runtime_tmp_gate_zero_blocks
+    fact_translation_repair_v1a_root: /vol/tmp2/yesildau/vngrs_m2_oscar_fact_translation_repair_retry_v1
+    fact_translation_repair_v1a_root_files: 4
+    fact_translation_repair_v1a_root_bytes: 17674
+    fact_translation_repair_v1a_stderr_sha256: 1d91bdbe067c61a9b630b1e40e15c14dab61a0b2440ffc392acbe6fc831573c1
+    fact_translation_repair_v1b_contract: documentation/contracts/corpora/vngrs-m2-oscar-fact-translation-repair-v1b.md
+    fact_translation_repair_v1b_contract_sha256: b3229b2a7dee7a5345edc2086443a622f5908ae4bb2fcaab53bd1412fe5f2156
+    fact_translation_repair_v1b_record: documentation/208_M2_OSCAR_FACT_TRANSLATION_REPAIR_V1A_RUNTIME_TMP_FAILURE_AND_V1B_PREPARATION_TR.md
+    fact_translation_repair_v1b_record_sha256: 91abe90dee58a12b1a349ddfba26bf9458c90264be5ea91726368be7fe29f629
+    fact_translation_repair_v1b_status: executed_once_pass_job_482066
+    fact_translation_repair_v1b_root: /vol/tmp2/yesildau/vngrs_m2_oscar_fact_translation_repair_retry_v2
+    fact_translation_repair_v1b_root_files: 12
+    fact_translation_repair_v1b_root_bytes: 1359520243
+    fact_translation_repair_v1b_manifest_sha256: 96f9867c857b08bfd784660331d1a354be7d7c6bc39250091f427fdfaa3c6486
+    fact_translation_repair_v1b_final_audit_sha256: fc2075cbce7f4d51c8013b7977ec64630d2181c8c9ebf30a64f5cab61514e54d
+    fact_translation_repair_v1b_result: documentation/209_M2_OSCAR_FACT_TRANSLATION_REPAIR_V1B_PASS_AND_GATE_TR.md
+    fact_translation_repair_v1b_result_sha256: ebfc027d8249d01f79bb42646ca888a2ec653d2f4c635d87c6195d382d693d0e
+    corrected_m2_b_olmo_sha256: 654c4bc253acfc72452404414dadedd36ed2794009651d7e4be2d5b2c5b9b367
+    corrected_m2_b_qwen_sha256: 6f2d7ceea4e64cdeff4392a83954b7a41aa9e49520aa25b4e37cf8951a76e5f3
+    corrected_m2_b_smollm_sha256: 53615eed0a00c8ae8c0f1787fce58dde61e4b25e52ffdd330db42f36175a66a3
+    corrected_optimizer_smoke_contract: documentation/contracts/training/vngrs-m2-oscar-corrected-optimizer-smoke-v1.md
+    corrected_optimizer_smoke_contract_sha256: 2f43dc86836bb9d030988fe7567c19245b1c7246c335f34353184e8b3c4103f1
+    corrected_optimizer_smoke_record: documentation/210_M2_OSCAR_CORRECTED_OPTIMIZER_SMOKE_CONTRACT_PREPARATION_TR.md
+    corrected_optimizer_smoke_record_sha256: 90eeb0e33d32d75e822616f4d3db5c515131701bf180631908516f0a614563da
+    corrected_optimizer_smoke_status: executed_once_pass_job_482103_three_of_three
+    corrected_optimizer_smoke_result: documentation/211_M2_OSCAR_CORRECTED_OPTIMIZER_SMOKE_RESULT_AND_GATE_TR.md
+    corrected_optimizer_smoke_olmo_report_sha256: 1ba84c61dccdbf7d6a85d3b96d03435180d7afa4f04100a625030079c801327d
+    corrected_optimizer_smoke_qwen_report_sha256: c0b33e389aa9a8544f3354c65a1ba0b4bda206be718d3b3ad09b7d4eb1936009
+    corrected_optimizer_smoke_smollm_report_sha256: 05faf4999fe04de49e9bc9ce30f5734584cba63e1ba3043c1dc1453fe1ab1732
+    scientific_training_contract: documentation/contracts/training/vngrs-m2-oscar-scientific-training-v1.md
+    scientific_training_contract_sha256: 748e2aae5c7e3ec95acaf639e4536e6024686e5a854ad09dc6013feb47490222
+    scientific_training_config: configs/training/m2_oscar_scientific_training_v1.yaml
+    scientific_training_preparation: documentation/212_M2_OSCAR_SCIENTIFIC_TRAINING_CONTRACT_PREPARATION_TR.md
+    scientific_training_status: operational_not_run_gpu_zero_process_guard_authorization_consumed
+    scientific_training_preflight_job: 482206_pass
+    scientific_training_array_job: 482207_all_six_failed_before_model_load
+    scientific_training_finalizer_job: 482208_dependency_never_satisfied_not_cancelled
+    scientific_training_result: documentation/213_M2_OSCAR_SCIENTIFIC_TRAINING_V1_OPERATIONAL_NOT_RUN_RESULT_TR.md
+    scientific_training_result_sha256: 2fb329ed0cfd192f6fcadff8167a2bda411b291568e97a0b243da630c045214e
+    scientific_training_root: /vol/tmp2/yesildau/vnd_m2_oscar_scientific_training_v1
+    scientific_training_array: 0-5%3_a10080gb
+    scientific_training_checkpoint_count: 60
+    scientific_training_eval_matrix_states: 63_execution_disabled
+    scientific_training_recovery_contract: documentation/contracts/training/vngrs-m2-oscar-scientific-training-recovery-v1.md
+    scientific_training_recovery_contract_sha256: c6f07cdc69003406d2ea44d8bb2c71b9c89ffd4694e224fd708460fb7374da13
+    scientific_training_recovery_config: configs/training/m2_oscar_scientific_training_recovery_v1.yaml
+    scientific_training_recovery_preparation: documentation/214_M2_OSCAR_SCIENTIFIC_TRAINING_RECOVERY_PREPARATION_TR.md
+    scientific_training_recovery_status: submitted_once_preflight_pass_training_pending_resources
+    scientific_training_recovery_root: /vol/tmp2/yesildau/vnd_m2_oscar_scientific_training_recovery_v1
+    scientific_training_recovery_array: 0-5%1_each_task_allocates_3_a10080gb_and_selects_1
+    scientific_training_recovery_execution_authorized: true
+    scientific_training_recovery_execution_authorized_consumed: true
+    scientific_training_recovery_jobs: {preflight: 482224, training_array: 482225, finalizer: 482226}
+    scientific_training_recovery_preflight_result_sha256: 463bd848b362bea8749d8fc2bffae4ee499d0200ef4fbf84400320d7dc281489
+    scientific_training_recovery_config_manifest_sha256: 8eccf41ee692b6f4d7088d3adb8d2257ca3ba3989ad268326af7060ae09729af
+    scientific_training_recovery_submission_result_sha256: b58ee935ba04832568b10f18d2f95e8c9f29def87e80472c904c6df4658b6e98
+    scientific_training_recovery_status_record: documentation/215_M2_OSCAR_SCIENTIFIC_TRAINING_RECOVERY_SUBMISSION_AND_PREFLIGHT_STATUS_TR.md
+    scientific_training_1gpu_relocation_contract: documentation/contracts/training/vngrs-m2-oscar-scientific-training-recovery-1gpu-relocation-v1.md
+    scientific_training_1gpu_relocation_contract_sha256: ffea82ac9f9d0bbd9228c13cff7eec9d87c16fd381b92ab35021345413c83792
+    scientific_training_1gpu_relocation_config: configs/training/m2_oscar_scientific_training_recovery_1gpu_relocation_v1.yaml
+    scientific_training_1gpu_relocation_preparation: documentation/216_M2_OSCAR_ONE_GPU_RELOCATION_PREPARATION_TR.md
+    scientific_training_1gpu_relocation_status: authorized_submitted_once
+    scientific_training_1gpu_relocation_status_current: submitted_once_preflight_pass_task0_running
+    scientific_training_1gpu_relocation_jobs: {preflight: 482231, training_array: 482232, finalizer: 482233}
+    scientific_training_1gpu_relocation_active_step_job: 482234
+    scientific_training_1gpu_relocation_status_record: documentation/217_M2_OSCAR_ONE_GPU_RELOCATION_SUBMISSION_AND_INITIAL_RUNNING_STATUS_TR.md
+    prior_m2_b_block_family_status: superseded_for_future_training_due_four_fact_translation_corrections
+    optimizer_smoke_preparation: documentation/205_M2_OSCAR_FACT_REVIEW_VALIDATOR_AND_OPTIMIZER_SMOKE_PREPARATION_TR.md
+    optimizer_smoke_preparation_sha256: 49765563b03915f88105d4f698ffd5a51283f15964aca57c4ac325d316b42a07
+    optimizer_smoke_preparation_config: configs/training/m2_oscar_optimizer_smoke_preparation_v1.yaml
+    optimizer_smoke_preparation_config_sha256: 425f9ce9596ab22ef55b223a14a014b39936e48ee5bd90fd634ee6901bb89788
+    optimizer_smoke_preparation_status: smoke_only_local_implementation_16_tests_pass_non_executable
+    optimizer_smoke_runner: scripts/m2/smoke_three_model_oscar_m2_optimizer.py
+    optimizer_smoke_runner_sha256: bc112eea5367be4dc4cb09218ce6f99db2cce614225cad81e7e366a94a097f28
+    optimizer_smoke_slurm: slurm/m2/smoke_three_model_oscar_m2_optimizer_only.slurm
+    optimizer_smoke_slurm_sha256: 8a8bfea6b77ce35bf4af65bcc9cb5b275039ddb40d02687f3ed355ee11836e78
+    optimizer_smoke_submitter: scripts/m2/submit_three_model_oscar_m2_optimizer_smoke_only.sh
+    optimizer_smoke_submitter_sha256: 61fe4d9d47a0726689f5d32b12b2ddc3798c27e044c12ddc158928b499ba7b36
+    fact_review_scope: all_250_branch_b_turkish_facts_pending_human_verdict
+    optimizer_smoke_status: corrected_family_three_of_three_pass
+    exact_block_materialization_train_blocks_per_arm: 97536
+    exact_block_materialization_validation_blocks_per_model: 2048
+    exact_block_materialization_branch_b_facts: 250
+    exact_block_materialization_replacement_blocks: 976
+    exact_block_materialization_ready_to_train: false
+    local_training_preparation_record: documentation/193_M2_THREE_MODEL_TRAINING_PREPARATION_IMPLEMENTATION_TR.md
+    local_training_preparation_record_sha256: 41df7fdfdf339105114968cab6153f68b3a28448238747c8c5f979f3870065ff
+    local_training_preparation_config: configs/training/m2_three_model_oscar_training_preparation_v1.yaml
+    local_training_preparation_config_sha256: 17f9c5ea403af94e23b531a5d79d30a3898c17e299c63c32c93eadc3ed4ae2ba
+    local_training_config_generator_sha256: fb00ca7ff7a498b930db7d91034c7d1dc3e4506b110c84c60c84e4ba14d22f98
+    local_training_config_validator_sha256: 9190bfb25220cd8c951efdcb30d68219e67acbf68a5e65c032a05e7cc4b1d36c
+    local_training_checkpoint_operator_sha256: f30abf050b2577f30b4c96e20d62c908e5cc086343296caefd3cfae35cd385f2
+    local_training_preparation_status: six_config_generator_validator_and_smoke_training_dag_tested_non_executable
+    local_training_candidate_microbatch: 4
+    local_training_candidate_gradient_accumulation: 32
+    local_training_candidate_effective_blocks_per_update: 128
+    local_training_exact_checkpoint_updates: [76, 152, 229, 305, 381, 457, 533, 610, 686, 762]
+    local_training_output_finalizer_sha256: 9948c88cd149a4f0b21d99747f97f5a555539a842f231c17aec4fd2694294492
+    local_training_family_finalizer_sha256: 925cfc51d0c5266e14101e230eb94725343b993981c38eb33dddeea9b32c94e7
+    local_eval_v2_preparation_record: documentation/194_M2_TRAINING_OUTPUT_AND_EVAL_V2_MATRIX_PREPARATION_TR.md
+    local_eval_v2_preparation_record_sha256: 0ca45afeb63c0e41a79053d046d893b59db89307b18a4effe6214f0dad327d81
+    local_eval_v2_preparation_config: configs/evaluation/m2_oscar_three_model_eval_v2_preparation_v1.yaml
+    local_eval_v2_preparation_config_sha256: c18fc30ca8afa998bc4db6096e34a80e1afe1e54707ffa70ab24558f79592d05
+    local_eval_v2_matrix_builder_sha256: c5039f6f6a7f4f0153d47c6562f89d9eaf4405a12f7aadb99fe0dd661ae35ade
+    local_eval_v2_gpu_checkpoint_states: 60
+    local_eval_v2_full_checkpoint_states: 12
+    local_eval_v2_projected_m1_states: 3
+    local_eval_v2_unique_scientific_states: 63
+    local_eval_v2_execution_adapter_registered: false
+    local_eval_v2_ready_to_evaluate: false
+    prior_v2_contract: documentation/contracts/corpora/vngrs-m2-three-model-d0-v2.md
+    prior_v2_contract_sha256: a8d84224476d3b307dc73f5144ebb7ebf21b8330b8c0e84020c285ce1ba23e20
+    prior_v1_contract: documentation/contracts/corpora/vngrs-m2-three-model-d0-v1.md
+    prior_v1_contract_sha256: a77855a06c70ccdb52eb3768e7f2be2081da3129b5716eafeb03af2edf56baf3
+    corpus_scope: vngrs_systematic_32_shard_subcorpus
+    primary_training_source_decision: cleaned_vngrs_oscar_2201_rows_only
+    primary_training_source_decision_status: accepted_split_review_and_tokenizer_accounting_complete
+    primary_training_source_decision_record: documentation/decisions/M2_OSCAR_ONLY_PRIMARY_TURKISH_CORPUS_DECISION_2026-08-28.md
+    primary_training_source_decision_record_sha256: 89286cb83dba2e49452781fa4f5350f250f2fc8f709614df569b7a066b7aeaa8
+    mc4_training_role: excluded_from_main_m2_training_preserved_no_deletion
+    required_models: [olmo, qwen, smollm]
+    materialization_operator: locally_implemented_execution_disabled
+    materialization_operator_module: src/transfer_vs_relearning/corpora/vngrs/materialization.py
+    materialization_operator_sha256: aa93684fd2e17826cea1b7e412ad3de9237e1550c6c7b9d90ec27a45b437086c
+    materialization_operator_validation: offline_fixture_suite_passed
+    local_audit_operator: locally_implemented_execution_disabled
+    local_audit_operator_module: src/transfer_vs_relearning/corpora/vngrs/d0_audit.py
+    local_audit_operator_sha256: 0db0ed765e87baeeec47bbcb089629f885c2dc7b6f864629a2ecf2c3396168ea
+    local_audit_operator_validation: offline_fixture_suite_passed
+    m1_epoch036_parent_manifest_bindings: locally_closed_for_all_three_models
+    tokenizer_asset_file_inventory: closed_three_of_three_from_preserved_manifests
+    tokenizer_inventory_operator: locally_implemented_manifest_only_execution_disabled
+    tokenizer_inventory_operator_sha256: 6a8de74f939107c5954081a44af36b57d56ea0c83aaddb8a7e0287982451c2e3
+    tokenizer_inventory_contract_status: executed_pass
+    tokenizer_inventory_contract: documentation/contracts/corpora/vngrs-m2-d0-tokenizer-manifest-inventory-v1.md
+    tokenizer_inventory_contract_sha256: 4f21ec7201734e1d7a2e950f31bad3246f0620523622e0c305e1f3eea252ab2e
+    tokenizer_inventory_config: configs/corpora/vngrs_m2_d0_tokenizer_manifest_inventory_v1.yaml
+    tokenizer_inventory_config_sha256: dc55b0b723c13af66ba4d9455688e2fcb1fefd72b2e41adfe6e5415ccccf8ae9
+    tokenizer_inventory_execution_authorized: consumed_single_read_only_pass
+    tokenizer_inventory_result: artifacts/corpora/vngrs_m2_d0/tokenizer_manifest_inventory_v1.json
+    tokenizer_inventory_result_sha256: fd3901408e7dfa6f299b3c260229926ba5733bfd3a88f2af80e3ea522b143cb5
+    tokenizer_inventory_remote_files_read: 6
+    tokenizer_inventory_remote_bytes_read: 5988
+    tokenizer_inventory_hu_writes: 0
+    source_registry_operator: locally_implemented_execution_disabled
+    source_registry_operator_module: src/transfer_vs_relearning/corpora/vngrs/source_registry.py
+    source_registry_operator_sha256: 6b74466f1a47391c1dc4e2897e73125a1aa120f8c2d368d35bd919516389e953
+    source_registry_operator_validation: offline_fixture_suite_passed
+    source_registry_discovery_contract_status: consumed_blocked_operational_not_run
+    source_registry_discovery_contract: documentation/contracts/corpora/vngrs-m2-d0-source-registry-storage-discovery-v1.md
+    source_registry_discovery_contract_sha256: c17e178a4148a9482b0f37c2d96309897d618a08e65a84fa2bd7edb6c845c644
+    source_registry_discovery_config: configs/corpora/vngrs_m2_d0_source_registry_storage_discovery_v1.yaml
+    source_registry_discovery_config_sha256: 451aabf32fdb06bf659f30aa8c0e657186af9d6d7757c7d66ec2264aa05d97cd
+    source_registry_discovery_execution_authorized: consumed_single_pass
+    source_registry_discovery_hu_writes: false
+    source_registry_discovery_result: artifacts/corpora/vngrs_m2_d0/source_registry_storage_discovery_v1.json
+    source_registry_discovery_result_sha256: e81b32dae708c0942916a4d9a577caacdad77d59843d646a8f1e16a39bc93064
+    source_registry_discovery_failure: blocked_by_filesystem_metadata_command_compatibility
+    source_registry_discovery_verified_ledger_bytes: 732929
+    source_registry_discovery_verified_available_bytes: 122943170412544
+    source_registry_discovery_ledger_payload_returned: false
+    source_registry_discovery_retry_contract_status: consumed_blocked_operational_not_run
+    source_registry_discovery_retry_contract: documentation/contracts/corpora/vngrs-m2-d0-source-registry-storage-discovery-retry-v1.md
+    source_registry_discovery_retry_contract_sha256: b2e6b23a96e36b87c1a7e68b2e5306d3be01bf45293e59c6bc635b08ceff67b5
+    source_registry_discovery_retry_config: configs/corpora/vngrs_m2_d0_source_registry_storage_discovery_retry_v1.yaml
+    source_registry_discovery_retry_config_sha256: 3c93593225b5b819910fd9d4a2dbb06c390191e343e2224ef6eae0682d042dcf
+    source_registry_discovery_retry_execution_authorized: consumed_single_pass
+    source_registry_discovery_retry_result: artifacts/corpora/vngrs_m2_d0/source_registry_storage_discovery_retry_v1.json
+    source_registry_discovery_retry_result_sha256: 70a3a2dcbd472df20e588599bb836826617a0ae05a85287bc3e5ead2793e22ec
+    source_registry_discovery_retry_failure: blocked_by_local_transport_capture_limit
+    source_registry_discovery_retry_available_inodes: 2284282885
+    source_registry_discovery_retry_hu_writes: false
+    source_registry_capture_retry_contract_status: consumed_blocked_evidence_semantic_mismatch
+    source_registry_capture_retry_contract: documentation/contracts/corpora/vngrs-m2-d0-source-registry-capture-retry-v1.md
+    source_registry_capture_retry_contract_sha256: 1d3836a18438a809329c889b5cda24c0e635666cda20f9d3c47fe60a1c92fcc5
+    source_registry_capture_retry_config: configs/corpora/vngrs_m2_d0_source_registry_capture_retry_v1.yaml
+    source_registry_capture_retry_config_sha256: 6f82dd2ffbecd8318974d76cf0b2bcdc8644e083b474f02bda96f0b68dd7610b
+    source_registry_capture_retry_execution_authorized: consumed_single_pass
+    source_registry_capture_retry_result: artifacts/corpora/vngrs_m2_d0/source_registry_storage_discovery_capture_retry_v1.json
+    source_registry_capture_retry_result_sha256: 2cc1f2f3a9ade12a8ed5bf1891835a63918f18100bfa3ac466d8e5f1489f9dfe
+    source_registry_capture_retry_failure: blocked_by_object_vs_parquet_compressed_byte_semantics
+    source_registry_observed_object_bytes: 9502315428
+    source_registry_parquet_compressed_bytes: 9468474036
+    source_registry_byte_semantics_repair_contract_status: executed_pass
+    source_registry_byte_semantics_repair_contract: documentation/contracts/corpora/vngrs-m2-d0-source-registry-byte-semantics-repair-v1.md
+    source_registry_byte_semantics_repair_contract_sha256: 3a6591c288c3a2e3c82c7fdc776e1205d6738e57d9042c94bf9b43fff0a09e1e
+    source_registry_byte_semantics_repair_config: configs/corpora/vngrs_m2_d0_source_registry_byte_semantics_repair_v1.yaml
+    source_registry_byte_semantics_repair_config_sha256: daa288787441ced948cdac0202b17c2aad894e24bd228ae96a981899d703973b
+    source_registry_byte_semantics_repair_execution_authorized: consumed_single_pass
+    source_registry_byte_semantics_repair_result: artifacts/corpora/vngrs_m2_d0/source_registry_byte_semantics_repair_v1.json
+    source_registry_byte_semantics_repair_result_sha256: 63acadb8955411e0ee42dba0c28f72220568efce6e01db4bfcf90a31c49724a9
+    source_registry_status: closed_32_of_32_transport_object_ids_full_byte_sha_unverified_until_download
+    source_registry_sha256: b1c80bf78ff40de5c02e14f08082a51cc17cc90a9853028eaf866cb63326e41f
+    source_registry_total_object_bytes: 9502315428
+    source_registry_total_parquet_compressed_bytes: 9468474036
+    storage_bounds_status: locally_closed_fresh_execution_preflight_required
+    storage_bounds_result: artifacts/corpora/vngrs_m2_d0/storage_bounds_v1.json
+    storage_bounds_result_sha256: 33dc1f47f0bd22843d6fe918c5b1c0c6ab884abf2b72ae6226740c409e9eba7d
+    storage_operator_module: src/transfer_vs_relearning/corpora/vngrs/d0_storage.py
+    storage_operator_sha256: 5d96f1551f7df80bb18078e95f69436f377ebad654dc90d500d4a82e2fd06886
+    calculated_peak_bytes: 30029406455
+    frozen_peak_bytes: 34359738368
+    required_available_bytes: 42949672960
+    required_available_inodes: 1024
+    parquet_loader_module: src/transfer_vs_relearning/corpora/vngrs/parquet_loader_v3.py
+    parquet_loader_sha256: 4226586b781471153dafa90f3a3f82516ebb70db88d7f217bec52566cb9119d5
+    orchestration_module: src/transfer_vs_relearning/corpora/vngrs/d0_orchestration.py
+    orchestration_sha256: c31f49a47a74f8a5b671971417f7fb19a208a33f98057a06a03684fd7733912d
+    evidence_bundle_module: src/transfer_vs_relearning/corpora/vngrs/d0_bundle.py
+    evidence_bundle_sha256: 60fb5f3a56d6561a0c5f7ad93b17ccb0efa07d9456fe98c6b530b25ba9d97d18
+    preflight_operator_sha256: ae1da3b1c886ac8143197609ff5aa89915a15064212a8356b4d8e2bc7ce43acb
+    runtime_adapter_sha256: f78a95e4a3d0567373e4b3b498e24ccd0669a4f0eebc8f61afdb9dce45bd01e7
+    review_handoff_sha256: d91c414d52233b84d2d25fafcce92bb9c7f468a5d680edf284131d6f58894d3a
+    frozen_input_loader_sha256: d39f494fa5e90548241038c04fddbd8ab66cc0e232eb85d141b5ce400fe71761
+    production_launcher_sha256: e314724880217715e09c05bed11563cd8d43844903f6c278ec7fe30216282bea
+    preflight_launcher_sha256: 510fe81602a8628bcd665544ccc6f269d442f99c1c21471833283891d660a7da
+    phase1_submitter_sha256: 4c01bb4e1b2590c3b3c4fd479b8ce1fea388c6d71d81e51473eee25132cd0c76
+    phase2_submitter_sha256: 794f37f5a3a72bd760b1017a1eeb8c48c992e01e872c1dacf678c51a707a4d68
+    phase1_v1a_submitter_sha256: 7cfbcd4dd15beaaf2e50ce593bdf92b2314ed7bb6abea3465c447a5ba6252737
+    phase1_v1a_slurm_sha256: bc65401edf13d3c76b3c06551253107a50dcfca591ea3b150717c088266351f2
+    v2_phase1_submitter_sha256: 6da31bf587a57e38af22a5ffd44e368fc7fd4ce82890d67e7a6bc2c077ef4038
+    v2_phase1_slurm_sha256: 2a35f0d82a96965231886e7ffcba72a94f929f836e1119f2645b386e39df7657
+    v3_input_loader_sha256: 619b4021779f034fa62268e3da76d671b99acbb2eb08fcfb4e54a7d71c643001
+    v3_preflight_sha256: 4ab4f9e1227d0df3b1f46df0c1470da9ce74575498305eb821aaf273e8cfd991
+    v3_runner_sha256: c1e802e4be0624c1556f0071402449ec76c9ea56a06019659948acafd7dfb9fc
+    v3_phase1_submitter_sha256: 8064a0fe4adeb48cc378fce4a5a5aad85960bf0fd6c197e84a5b6e833c2e0e9e
+    v3_phase1_slurm_sha256: 6ab21ac5a930360374e0980837a524f3caca94b127547955b27f6b2fc410eda2
+    local_qualification_validation: 208_vngrs_and_documentation_control_tests_passed
+    production_launcher_status: d0_v3_terminal_blocked_no_retry_authorized
+    human_review_handoff_status: frozen_64_packet_bound_decisions
+    phase1_execution_authorized: v1a_authorization_consumed_operational_not_run
+    phase1_pre_correction_hu_targeted_tests: 45_passed
+    phase1_pre_correction_slurm_jobs_submitted: 0
+    phase1_pre_correction_network_requests: 0
+    phase1_pre_correction_output_root_created: false
+    phase1_v1a_commit: b42b367c39de556366ddf7bb5b37cb0b1d19deea
+    phase1_v1a_hu_targeted_tests: 46_passed
+    phase1_v1a_job_id: "481608"
+    phase1_v1a_result: operational_not_run_exact_home_du_timeout
+    phase1_v1a_elapsed: "00:02:10"
+    phase1_v1a_output_root_created: false
+    phase1_v1a_network_requests: 0
+    phase1_v1a_authorization_consumed: true
+    phase1_v1b_home_du_timeout_seconds: 300
+    phase1_v1b_slurm_comment_evidence: bounded_best_effort
+    phase1_v1b_execution_authorized: consumed_single_operational_not_run_wave
+    phase1_v1b_job_id: "481711"
+    phase1_v1b_started_at: "2026-08-27T22:54:03+02:00"
+    phase1_v1b_result: operational_not_run_before_root_or_network_exact_error_not_persisted
+    phase1_v1b_output_root_created: false
+    phase1_v1b_network_requests: 0
+    phase1_v1c_failure_evidence: /vol/tmp2/yesildau/vngrs_m2_three_model_d0_v1/control/preflight_failure.json
+    phase1_v1c_execution_authorized: consumed_single_operational_not_run_wave
+    phase1_v1c_commit: aad286d479a237096053b95ad5d91ea10d077bd3
+    phase1_v1c_job_id: "481836"
+    phase1_v1c_result: operational_not_run_inventory_serialization_mismatch
+    phase1_v1c_error: accepted_read_only_evidence_closure_drift
+    phase1_v1c_network_requests: 0
+    phase1_v1c_source_objects_written: 0
+    accepted_evidence_current_files: 104
+    accepted_evidence_current_bytes: 18025945
+    accepted_evidence_historical_line_inventory_sha256: 120cdd7b21e161bf981cf8191fa278a11829d3fc5c155b71ed4bc8836e27f1d3
+    accepted_evidence_rejected_canonical_json_sha256: 268ebe818021efcbd7a96658e4371fc28a4594a8c6259d473369166bdda550dc
+    d0_v2_output_root: /vol/tmp2/yesildau/vngrs_m2_three_model_d0_v2
+    d0_v2_execution_authorized: consumed_single_phase1_wave
+    d0_v2_job_id: "481838"
+    d0_v2_result: blocked_object_id_misclassified_as_full_byte_sha256
+    d0_v2_verified_objects: 0
+    d0_v2_response_transferred_bytes: 448718347
+    d0_v2_partial_path: raw/.partial/data/train-00004-of-00284.parquet
+    d0_v2_partial_byte_sha256: d72ae76652c1a3880288ebbea9d0004e17c03730971f62666ed09c6c87de0943
+    d0_v2_expected_transport_object_id: a81097a7346a46825147c84b516be22fe70bdd1fd589d5d57df9da66ec7f91da
+    d0_v2_root_read_only: true
+    d0_v3_output_root: /vol/tmp2/yesildau/vngrs_m2_three_model_d0_v3
+    d0_v3_execution_authorized: consumed_single_phase1_wave
+    d0_v3_job_id: "481844"
+    d0_v3_job_state_last_verified: terminal_disappeared_from_squeue_failure_evidence_persisted
+    d0_v3_materialization_manifest_sha256: bb413e9acafd0d891ea9c4461abc77acea1c737489560650db56dacf781dbd10
+    d0_v3_materialized_objects: 32
+    d0_v3_materialized_bytes: 9502315428
+    d0_v3_phase1_terminal_state: blocked_mandatory_lightweight_audit
+    d0_v3_failure_path: /vol/tmp2/yesildau/vngrs_m2_three_model_d0_v3/control/d0_failure.json
+    d0_v3_failure_sha256: a341e4787e38720f27beeaf5815331ef0163084cb2974d91799ee5ffe426c52f
+    d0_v3_failure_phase: phase1_review_handoff
+    d0_v3_failure_message: mandatory_lightweight_audit_blocked_d0
+    d0_v3_audit_detail_persisted: false
+    d0_v3_split_created: false
+    d0_v3_human_review_packet_created: false
+    d0_v3_result_record: documentation/181_VNGRS_D0_V3_PHASE1_AUDIT_GATE_EXECUTION_RESULT_TR.md
+    d0_v3_result_record_sha256: 04ca5b34586eb1bc8625e7f0fd6f4a17295ca95600917b1ba176efb838a0eb24
+    oscar_audit_recovery_contract: documentation/contracts/corpora/vngrs-m2-oscar-audit-recovery-v1.md
+    oscar_audit_recovery_contract_sha256: ab3ad95cc6126682d8206715a0d3e01d80784f81e01944a655750e839d06b442
+    oscar_audit_recovery_config: configs/corpora/vngrs_m2_oscar_audit_recovery_v1.yaml
+    oscar_audit_recovery_config_sha256: 5b55988616c718d8eea305aede87887150f8b62c00ae0bcef94739dd11668c78
+    oscar_audit_recovery_operator: src/transfer_vs_relearning/corpora/vngrs/d0_oscar_recovery.py
+    oscar_audit_recovery_operator_sha256: 9eb346f0995736aff69022d4373a5ee8301de98489e8d7d1d6c58213f996c9a2
+    oscar_audit_recovery_runner_sha256: 44f40fb0f95b18625bb8705d23b1392c1414bb08d726c74ba6ce301964f175c3
+    oscar_audit_recovery_submitter_sha256: 8139cdbfa6160d25ed6601b6239feee40c3c1f7ebf8909857fba71b0ccb87787
+    oscar_audit_recovery_slurm_sha256: f01872b37b552c2b4ddcc8da922edd4cf9d9dba8ee73bebbd159b9931e03d8b8
+    oscar_audit_recovery_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_audit_recovery_v1
+    oscar_audit_recovery_status: consumed_blocked_exact_uppercase_label_mismatch
+    oscar_audit_recovery_execution_authorized: consumed_single_diagnostic_pass
+    oscar_audit_recovery_job_id: "481863"
+    oscar_audit_recovery_failure_sha256: 6ce9a5dfc302498e4713ed03293962ca53f40f97daef28ffeea49d8fbc2e813b
+    oscar_audit_recovery_label_inventory_sha256: 178991f311336a4acead1bb00fe8043d60a18c590e809b11629ca64f4920ee2b
+    oscar_audit_recovery_observed_total_documents: 5671686
+    oscar_audit_recovery_observed_total_utf8_bytes: 15749783592
+    oscar_audit_recovery_observed_oscar_label: oscar
+    oscar_audit_recovery_observed_oscar_documents: 354482
+    oscar_audit_recovery_observed_oscar_utf8_bytes: 1553923133
+    oscar_audit_recovery_observed_mc4_label: mc4
+    oscar_audit_recovery_observed_mc4_documents: 5317204
+    oscar_audit_recovery_observed_mc4_utf8_bytes: 14195860459
+    oscar_audit_recovery_audit_started: false
+    oscar_audit_recovery_result_record: documentation/182_VNGRS_OSCAR_AUDIT_RECOVERY_V1_EXECUTION_RESULT_TR.md
+    oscar_audit_recovery_result_record_sha256: b45b8e7f0d8031e7cc9f9fe9072a541ed4686f9ff98864cdabf5e1c2d555127e
+    oscar_audit_recovery_retry_contract: documentation/contracts/corpora/vngrs-m2-oscar-audit-recovery-v1a.md
+    oscar_audit_recovery_retry_contract_sha256: cc28d822fb157b1783d6ec19042c890ffe7a33f3e3a02b7f8c6ad0bb144c2796
+    oscar_audit_recovery_retry_config: configs/corpora/vngrs_m2_oscar_audit_recovery_v1a.yaml
+    oscar_audit_recovery_retry_config_sha256: cabf072197441b83b280d2f198c27f62e8e8236ef89ca4f1a61bb3561faef533
+    oscar_audit_recovery_retry_runner_sha256: 9017a31faab83fc9b8905a3904d1abcc74ae6a796a4933d2cae0fa5d28578e7b
+    oscar_audit_recovery_retry_submitter_sha256: 1af23dbfabf47b1b74051f60f47bcfc5f253a9efd7b528d502a57e11e547e940
+    oscar_audit_recovery_retry_slurm_sha256: f5885a2ddad0978990323406ae78f7a335f35d3e1b420b4f3c88a0590b5eb8e0
+    oscar_audit_recovery_retry_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_audit_recovery_retry_v1
+    oscar_audit_recovery_retry_status: consumed_blocked_atom_level_surface_gate
+    oscar_audit_recovery_retry_execution_authorized: consumed_single_diagnostic_pass
+    oscar_audit_recovery_retry_job_id: "481886"
+    oscar_audit_recovery_retry_selected_documents: 354482
+    oscar_audit_recovery_retry_selected_utf8_bytes: 1553923133
+    oscar_audit_recovery_retry_selected_ids_sha256: c252d6b54d488e898f534564ef6c16196e22ae78f4fe0e61f83d4ad0bf83a056
+    oscar_audit_recovery_retry_atom_exact_hits: 439906
+    oscar_audit_recovery_retry_atom_unicode_normalized_hits: 935276
+    oscar_audit_recovery_retry_invalid_encoding_documents: 0
+    oscar_audit_recovery_retry_lightweight_audit_sha256: 2cac1f53dd924bfcf9866297ab4e2c447d26e67ef232cae589e1ade27668e939
+    oscar_audit_recovery_retry_recovery_state_sha256: 49120b615a4516826c92fbc1693ca198ddd5cabbaabf5fb3242683de01f93f95
+    oscar_audit_recovery_retry_result_record: documentation/183_VNGRS_OSCAR_AUDIT_RECOVERY_V1A_EXECUTION_RESULT_AND_GATE_TR.md
+    oscar_audit_recovery_retry_result_record_sha256: 566d0775671f0ac5a02cf76b8464176f0b22c32beafa3f918ba6d6c0939c8e9e
+    oscar_fact_pair_audit_contract: documentation/contracts/corpora/vngrs-m2-oscar-fact-pair-contamination-audit-v1.md
+    oscar_fact_pair_audit_contract_sha256: eee2da1d2ea166f05443e8ebba591d4b1c519475e6b029f9e73293cee870075d
+    oscar_fact_pair_audit_config: configs/corpora/vngrs_m2_oscar_fact_pair_audit_v1.yaml
+    oscar_fact_pair_audit_config_sha256: 01f063058041196f97717886442c8ec332de437ec65b54090dbc43c7f872a73b
+    oscar_fact_pair_audit_operator: src/transfer_vs_relearning/corpora/vngrs/d0_fact_pair_recovery.py
+    oscar_fact_pair_audit_operator_sha256: 1bfe260f8f27174cc12179c06f95284b7866eb1df4a6818e0d350957bb5dd524
+    oscar_fact_pair_audit_runner_sha256: 4b72d2eafeb107065199aa8877861cc710c1b2cf2b0c595774bd0a1403814594
+    oscar_fact_pair_audit_submitter_sha256: fef658bdddc81c72567141ddd0be45483412f1e4f39b06a272b123294c3bf44d
+    oscar_fact_pair_audit_slurm_sha256: 1ee246e63bcab3896782b3bbb3bce32765ff644fb62b13382ec378899ca6c8b1
+    oscar_fact_pair_audit_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_fact_pair_audit_v1
+    oscar_fact_pair_audit_status: executed_pass_consumed
+    oscar_fact_pair_audit_execution_authorized: consumed_single_cpu_pass
+    oscar_fact_pair_audit_job_id: "481904"
+    oscar_fact_pair_audit_selected_documents: 354482
+    oscar_fact_pair_audit_selected_ids_sha256: c252d6b54d488e898f534564ef6c16196e22ae78f4fe0e61f83d4ad0bf83a056
+    oscar_fact_pair_audit_exact_pairs: 0
+    oscar_fact_pair_audit_unicode_normalized_pairs: 0
+    oscar_fact_pair_audit_invalid_encoding_documents: 0
+    oscar_fact_pair_audit_report_sha256: bf076ab36fc31b16ab6f47d4a02ff04877177c1562e8bda2f8bb11f1a14091d3
+    oscar_fact_pair_audit_state_sha256: 381772af2ce8ebca68aa30ee6862e0933689abb88dabafcf499d96603c5dba57
+    oscar_fact_pair_audit_result_record: documentation/184_VNGRS_OSCAR_FACT_PAIR_AUDIT_V1_EXECUTION_RESULT_TR.md
+    oscar_fact_pair_audit_result_record_sha256: 6095bbda72cccb2206abc55f0c9d70247682f47d912f4be8586ed245a2730049
+    oscar_split_review_contract: documentation/contracts/corpora/vngrs-m2-oscar-split-review-handoff-v1.md
+    oscar_split_review_contract_sha256: 8d5784518afd5291a0e0302f17d5fba8dc38acd910e8414961f2336aa42a632e
+    oscar_split_review_config: configs/corpora/vngrs_m2_oscar_split_review_v1.yaml
+    oscar_split_review_config_sha256: 66b8a70dfc0c51ad04670130c5e47f8a6330ee52908078fcbf3324f1ed07d453
+    oscar_split_review_operator: src/transfer_vs_relearning/corpora/vngrs/d0_oscar_split_review.py
+    oscar_split_review_operator_sha256: 1c12476d2a642e6a9509aeec403429e07578e3a79fb4762644e855fe6d2bdb77
+    oscar_split_review_runner_sha256: d3f2c235c58a03e10fcb5d2f0ae4651a4f85f365aa462337d2bf3a785ac219a2
+    oscar_split_review_submitter_sha256: 9d31e8831ef12d946b35858163fc17153974b700b2e96d70a618ddee79697c2f
+    oscar_split_review_slurm_sha256: 6518112ee0e1f3aa824562e863de9378e5ab5479ca5582ba56befd2e8a532c1c
+    oscar_split_review_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_split_review_v1
+    oscar_split_review_status: executed_split_valid_review_packet_provisional
+    oscar_split_review_execution_authorized: consumed_single_cpu_pass
+    oscar_split_review_job_id: "481906"
+    oscar_split_review_commit: fd0ca0b207ae2b9dc91ef7b77ae6957f3fff297b
+    oscar_split_review_document_count: 354482
+    oscar_split_review_train_count: 344482
+    oscar_split_review_heldout_count: 10000
+    oscar_split_review_split_sha256: 21f43359570ea66a73e969c1d0e8b4f08408f8ebbb71f50fc40dbd0d7e16f38f
+    oscar_split_review_old_sample_strata: {oscar|q0: 64}
+    oscar_split_review_result_record: documentation/185_VNGRS_OSCAR_SPLIT_REVIEW_HANDOFF_EXECUTION_RESULT_TR.md
+    oscar_split_review_result_record_sha256: d83e171122de83540e34b6c3f739d3decb0e415b636a77066c2c1105b350c519
+    oscar_review_coverage_contract: documentation/contracts/corpora/vngrs-m2-oscar-review-coverage-repair-v1.md
+    oscar_review_coverage_contract_sha256: f05b43faaee6f2561af85a693cfff35194c7b7aaa467911de68684d4b5163f06
+    oscar_review_coverage_config: configs/corpora/vngrs_m2_oscar_review_coverage_v1.yaml
+    oscar_review_coverage_config_sha256: dc7ff601da950fa65830bfb4dda1195b6fd6db9316fd3868f53d7e8344272c50
+    oscar_review_coverage_operator: src/transfer_vs_relearning/corpora/vngrs/d0_oscar_review_coverage.py
+    oscar_review_coverage_operator_sha256: 4c581f3a6a95a050145419aa14d68ac7d3394374b04d8b883f5f2b1316c0d2e8
+    oscar_review_coverage_runner_sha256: e303b79f42b8487aee4925b5b54120a8b732b1caa0bc4a4a72d2d0cddd70f500
+    oscar_review_coverage_submitter_sha256: 6ba7b1c6ff85644d0897bbb8085d51d9bc2bb9c2086439e570720175784b4b4d
+    oscar_review_coverage_slurm_sha256: c268f7b8bb9664c10451800eb94c296a6b08756fc69e79920320e2a01318b607
+    oscar_review_coverage_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_review_coverage_repair_v1
+    oscar_review_coverage_status: executed_coverage_validated_awaiting_human_review
+    oscar_review_coverage_execution_authorized: consumed_single_cpu_pass
+    oscar_review_coverage_job_id: "481908"
+    oscar_review_coverage_test_only_estimate_id: "481907"
+    oscar_review_coverage_commit: 09e1627afde68879d06567731ddd301793c3b4ff
+    oscar_review_coverage_nonempty_strata: 1
+    oscar_review_coverage_q0_documents: 354482
+    oscar_review_coverage_q1_documents: 0
+    oscar_review_coverage_q2_documents: 0
+    oscar_review_coverage_q3_documents: 0
+    oscar_review_coverage_packet_sha256: 73329e45fd8ff2c6b24c36fa6f9b5bac767b9d25726b691d527c71f9fdf90af8
+    oscar_review_coverage_packet_file_sha256: 621d8416f120803cc37f75453f0068a5fecaa60562698f11936b22caa3b75c61
+    oscar_review_coverage_final_audit_sha256: 6ce5f1f7b13fa61ae3f9c021b237b0464e4989ae179dc73fe32030049772c177
+    oscar_review_coverage_result_record: documentation/186_VNGRS_OSCAR_REVIEW_COVERAGE_REPAIR_EXECUTION_RESULT_TR.md
+    oscar_review_coverage_result_record_sha256: 4c0be5d15dc9c44178332d8ba3a9fc465b72e7c47f874a44dd1075c22c92d018
+    oscar_review_coverage_human_review_status: complete_pass_64_of_64_usable
+    oscar_review_coverage_human_verdict_entry: completed_locally_by_user
+    oscar_human_decision_ledger: artifacts/corpora/vngrs_m2_d0/human_review_decisions_73329e45fd8f.jsonl
+    oscar_human_decision_ledger_sha256: f6e1e2989de4593ca56707db6c3582f5efc7cd0bbd652ca965ef92ceeded7225
+    oscar_human_decision_canonical_sha256: f7e1c09d9a1135d9fc44ac702cdbf35c5ed23181bc979117af7102cc4ada466b
+    oscar_human_decision_id_set_sha256: 92468c08ad28c3fd0846b9ce897d2ab61c2793c59c1b7b5574a50daa9edf7820
+    oscar_human_decision_rows: 64
+    oscar_human_decision_usable: 64
+    oscar_human_decision_unusable: 0
+    oscar_human_decision_unsafe: 0
+    oscar_phase2_plan: documentation/187_VNGRS_OSCAR_HUMAN_REVIEW_RESULT_AND_PHASE2_PLAN_TR.md
+    oscar_phase2_plan_sha256: 98b71bd0c9b5dd984cc477e67b0d5d32e6547198f4412330c644de373e233410
+    oscar_phase2_plan_status: phase2_v1a_executed_pass
+    oscar_phase2_proposed_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_phase2_evidence_v1
+    oscar_phase2_required_tokenizers: [olmo, qwen, smollm]
+    oscar_phase2_model_weight_access: false
+    oscar_phase2_contract: documentation/contracts/corpora/vngrs-m2-oscar-phase2-evidence-v1.md
+    oscar_phase2_contract_sha256: 48dfa11058597e80df30e30e063d484772741a4632d1b1f042e703e200b76301
+    oscar_phase2_config: configs/corpora/vngrs_m2_oscar_phase2_evidence_v1.yaml
+    oscar_phase2_config_sha256: 1b2e8b3bf9a2db7d47db7998b867000c68e2d6eb61d388a300d6c2241ec9d82d
+    oscar_phase2_operator: src/transfer_vs_relearning/corpora/vngrs/d0_phase2.py
+    oscar_phase2_operator_sha256: 5e770013c0128f281d23ddc257a35805a0fdc299418c50bc72c3c83a16ce5dbc
+    oscar_phase2_runner: scripts/corpora/run_vngrs_m2_oscar_phase2_v1.py
+    oscar_phase2_runner_sha256: 7a9a9c4eb0262b3d162de2b104dce766eddd154c30bc719828776adfc68ff661
+    oscar_phase2_submitter: scripts/corpora/submit_vngrs_m2_oscar_phase2_v1.sh
+    oscar_phase2_submitter_sha256: b7684b36df203274d71270cf2558879d1898d5ab6d91960b4157ca8c599c6a8a
+    oscar_phase2_slurm: slurm/m2/phase2_vngrs_m2_oscar_v1.slurm
+    oscar_phase2_slurm_sha256: f344efcc0393c8c738a93832a62dea4c4995cbeb11235c11f9bbf33a63cefcd0
+    oscar_phase2_local_validation: 4_focused_tests_passed
+    oscar_phase2_v1_execution_authorized: consumed_single_blocked_wave
+    oscar_phase2_v1_job_id: "481910"
+    oscar_phase2_v1_result: blocked_olmo_inventory_single_character_sha_transcription_error
+    oscar_phase2_v1_failure_root: /vol/tmp2/yesildau/vngrs_m2_oscar_phase2_evidence_v1
+    oscar_phase2_v1_failure_sha256: a7c566f61427d67921091ac49ffb1debfc9632c7d401bfa99145755fab783c3f
+    oscar_phase2_v1_result_record: documentation/188_VNGRS_OSCAR_PHASE2_V1_EXECUTION_FAILURE_RESULT_TR.md
+    oscar_phase2_v1_result_record_sha256: 009b2561c1ac0907da929d7b8e2ffc96f485b4aef13e3e402f86b2b3076ebe3f
+    oscar_phase2_v1a_gate_record: documentation/189_VNGRS_OSCAR_PHASE2_V1A_RETRY_PREPARATION_AND_GATE_TR.md
+    oscar_phase2_v1a_gate_record_sha256: 81b82c15a29f259e8022449942fff7cc0521f0f5250c1250a0caf46d9f4c42d1
+    oscar_phase2_v1a_contract: documentation/contracts/corpora/vngrs-m2-oscar-phase2-evidence-v1a.md
+    oscar_phase2_v1a_contract_sha256: a2a362768d894465faf0c621dc89e04cfcea6bb85e58d7aa0e16beb28713f3d0
+    oscar_phase2_v1a_config: configs/corpora/vngrs_m2_oscar_phase2_evidence_v1a.yaml
+    oscar_phase2_v1a_config_sha256: a783260a8e00f476455ab7695dd9b0f1a2a2ba6ca7188faf7d001f804e57c26a
+    oscar_phase2_v1a_corrected_inventory: artifacts/corpora/vngrs_m2_d0/tokenizer_manifest_inventory_v1a.json
+    oscar_phase2_v1a_corrected_inventory_sha256: 72e1c51538a0a801a0fc766faea8af771fb126e190faefd19a0705af3a8886f9
+    oscar_phase2_v1a_output_root: /vol/tmp2/yesildau/vngrs_m2_oscar_phase2_evidence_retry_v1
+    oscar_phase2_v1a_runtime_sha256: 6276cc68c5a98893b2e88cea078f380061208bc295f44b50a3c5e3ad0d589abc
+    oscar_phase2_v1a_runner_sha256: 6dfa77be4f99dda0fa29a9e82898a9efd7e6df4a5bed6727d19137fbcf800b0c
+    oscar_phase2_v1a_submitter_sha256: a95e9010a35522ae835b41a80b62e1434bbf21726fa2e1ddf39e0fed88b0e3e3
+    oscar_phase2_v1a_slurm_sha256: 84debee09ec625c8ad4ca6ece7bc9146bbad0c29f19e5760ee9c3a5aae4f0f5c
+    oscar_phase2_v1a_execution_authorized: consumed_single_pass_wave
+    oscar_phase2_v1a_test_only_scheduler_estimate_id: "481979"
+    oscar_phase2_v1a_job_id: "481980"
+    oscar_phase2_v1a_node: gruenau3
+    oscar_phase2_v1a_started_at: "2026-08-30T09:46:10+02:00"
+    oscar_phase2_v1a_final_artifact_at: "2026-08-30T11:29:27.271408437+02:00"
+    oscar_phase2_v1a_result: D0_EVIDENCE_COMPLETE
+    oscar_phase2_v1a_ready_to_train: false
+    oscar_phase2_v1a_model_weight_access: false
+    oscar_phase2_v1a_tokenized_corpus_persisted: false
+    oscar_phase2_v1a_root_files: 14
+    oscar_phase2_v1a_root_bytes: 28284
+    oscar_phase2_v1a_final_audit_sha256: 3f3d19f5e8ea064a02951d832e73fe71c8683ab812600bad54d5cd318abd65e2
+    oscar_phase2_v1a_state_sha256: c4c61f046b6ccad85e6a597edbd5c02940c269e05d557e609ee56bbf5c33ebd4
+    oscar_phase2_v1a_output_manifest_sha256: 5ba017e871475725e28cc812aa5d2c83b72234ef9bbfb940f21a685751268d35
+    oscar_phase2_v1a_result_record: documentation/190_VNGRS_OSCAR_PHASE2_V1A_EXECUTION_RESULT_AND_GATE_TR.md
+    oscar_phase2_v1a_result_record_sha256: 4da53df5fcd1ab3d3cd2ebfca0c643f1c1d61b03e1d7677728f9d69dc0773d59
+    oscar_phase2_olmo_train_tokens: 527542206
+    oscar_phase2_olmo_heldout_tokens: 15459416
+    oscar_phase2_qwen_train_tokens: 450578318
+    oscar_phase2_qwen_heldout_tokens: 13202675
+    oscar_phase2_smollm_train_tokens: 688976056
+    oscar_phase2_smollm_heldout_tokens: 20198308
+    phase2_execution_authorized: consumed_single_v1a_pass
     sibling_contract_ready: false
     execution_authorized: false
     ready_to_start: false
     blockers:
-      - vngrs_corpus_contract_not_frozen
       - m2_a_m2_b_matched_contract_not_frozen
-      - m1_parent_not_yet_selected
 
 m1_confirmed_design:
   m1_models: [olmo, qwen, smollm]
@@ -272,7 +888,7 @@ m1_confirmed_design:
   turblimp_revision: cce94ca73ac04a0fabd9fbd7a56068261e6348ad
   inherit_all_active_m0_eval_v2_metrics: true
   pile_10k_inherited: false
-  m2_primary_turkish_corpus: vngrs-ai/vngrs-web-corpus
+  m2_primary_turkish_corpus: cleaned_oscar_2201_subset_within_vngrs_phase2_evidence_complete
   m2_primary_corpus_role: in_domain_turkish_adaptation_corpus
   m2_primary_corpus_operational_status: conditional_not_materialized
   trwiki_20260601_role: cross_domain_control_only
@@ -1038,12 +1654,17 @@ current_evidence:
     metric_rows_written: 42
     normalization_status: complete_pending_m0_interpretation
   vngrs_corpus_route:
-    role: conditional_m2_sibling_materialization_candidate
-    materialized: false
+    role: mixed_source_characterization_reservoir_for_oscar_only_m2_selection
+    materialized: true
     selected_for_training: false
-    latest_contract: documentation/151bh_VNGRS_LICENSE_HTTP307_RESOLVE_CACHE_REPAIR_AND_SINGLE_RETRY_CONTRACT_TR.md
-    latest_contract_status: frozen_unexecuted
-    global_gate: blocked_by_measurement_design
+    selected_primary_source: oscar_2201_rows_phase2_tokenizer_accounting_complete
+    mc4_main_training_status: excluded_preserved
+    source_decision: documentation/decisions/M2_OSCAR_ONLY_PRIMARY_TURKISH_CORPUS_DECISION_2026-08-28.md
+    accepted_metadata_evidence_root: /vol/tmp2/yesildau/luna_vngrs_metadata_footer_feasibility_v1
+    accepted_metadata_inventory_sha256: 120cdd7b21e161bf981cf8191fa278a11829d3fc5c155b71ed4bc8836e27f1d3
+    latest_contract: documentation/contracts/corpora/vngrs-m2-oscar-phase2-evidence-v1a.md
+    latest_contract_status: executed_once_pass_d0_evidence_complete
+    global_gate: m2_training_complete_evaluation_not_started
   trwiki:
     role: cross_domain_control_only
   culturax:
@@ -1140,16 +1761,60 @@ historical_active_priority_2026_08_22:
     - separate_execution_authorization_if_normalization_will_run
 
 active_priority:
-  name: finish_local_m1_pipeline_repair_then_wait_for_user
+  name: prepare_eval_v2_execution_adapter_and_contract_locally
   m0_status: complete
-  m1_status: local_preparation_only
-  execution_boundary: explicit_future_user_authorization
+  m1_status: training_and_eval_v2_complete_111_of_111
+  m2_status: six_of_six_training_and_binding_complete_60_checkpoints_matrix_prepared
+  execution_boundary: local_eval_adapter_and_contract_preparation_only
   current_work:
-    - separate_m1_and_m2_readiness
-    - remove_training_output_circular_dependency
-    - finalize_hash_closed_training_output_adapter
-    - align_current_documentation_and_tests
-    - freeze_reviewable_m1_execution_contract_only_after_adapter_validation
+    - preserve_d0_v3_root_as_read_only_terminal_evidence
+    - preserve_lowercase_v1a_atom_audit_as_read_only_terminal_evidence
+    - preserve_fact_pair_audit_pass_as_read_only_terminal_evidence
+    - preserve_job_481906_split_and_packet_evidence_read_only
+    - preserve_exact_64_of_64_usable_human_decision_ledger
+    - preserve_job_481980_phase2_terminal_pass_artifacts_read_only
+    - preserve_frozen_non_executable_document_191_m2_design
+    - preserve_local_exact_block_implementation_and_15_test_pass
+    - preserve_local_six_config_generator_validator_and_authorization_gated_smoke_training_dag
+    - preserve_local_training_output_finalizer_and_execution_disabled_eval_v2_matrix_preparation
+    - preserve_job_481990_partial_root_as_read_only_terminal_evidence
+    - preserve_document_195_terminal_partial_result
+    - preserve_frozen_document_196_recovery_preparation_and_20_test_pass
+    - preserve_authorized_job_482007_single_submission_and_persistent_root
+    - preserve_document_198_terminal_failure_and_resource_evidence
+    - preserve_document_197_as_unexecuted_now_ineligible_pending_only_relocation
+    - preserve_document_200_terminal_pass_and_21_file_hash_chain
+    - bind_exact_epoch_036_parent_weight_and_config_hashes
+    - freeze_memory_optimizer_smoke_and_epoch_level_measurement_matrix
+    - preserve_document_202_terminal_schema_failure
+    - preserve_document_203_v1a_fresh_root_repair
+    - preserve_job_482040_terminal_pass_and_19_file_hash_chain
+    - preserve_document_204_v1a_execution_result_and_gate
+    - preserve_hash_verified_250_row_local_review_handoff
+    - preserve_document_205_review_validator_and_smoke_only_preparation
+    - preserve_corrected_250_fact_registry_and_review_pass
+    - preserve_document_206_and_frozen_cpu_block_repair_contract
+    - preserve_v1_test_only_failure_and_single_file_first_root
+    - preserve_document_207_and_frozen_v1a_longrun_contract
+    - preserve_job_482057_runtime_tmp_failure_and_four_file_root
+    - preserve_document_208_and_frozen_v1b_runtime_tmp_contract
+    - preserve_job_482066_terminal_pass_and_corrected_three_model_m2_b_hash_chain
+    - preserve_document_209_terminal_result_and_gate
+    - preserve_document_210_and_corrected_manifest_bound_smoke_contract
+    - preserve_array_482103_three_of_three_optimizer_smoke_pass
+    - preserve_document_211_terminal_smoke_result_and_gate
+    - preserve_document_212_and_consumed_scientific_training_contract
+    - preserve_document_213_operational_not_run_result
+    - preserve_job_482208_dependency_never_satisfied_until_exact_recovery_authorization
+    - preserve_document_214_and_frozen_gpu_isolation_persistent_audit_recovery
+    - preserve_document_215_submission_preflight_pass_and_pending_array_status
+    - preserve_document_216_frozen_one_gpu_relocation_preparation
+    - preserve_document_217_initial_running_status
+    - preserve_document_218_six_run_completion_and_finalizer_order_failure
+    - preserve_document_219_finalizer_numeric_order_repair_pass_and_evaluation_gate
+    - preserve_all_60_checkpoints_and_source_training_root_read_only
+    - preserve_job_483682_final_audit_family_manifest_and_matrix_hash_chain
+    - keep_m2_training_retry_and_evaluation_execution_disabled
   forbidden_until_user_says_start:
     - hu_ssh
     - slurm_submission
@@ -1158,17 +1823,101 @@ active_priority:
     - push_or_merge
 
 next_decision_required:
-  subject: trajectory_normalization_and_presentation_review_from_preserved_m1_bundles
+  subject: local_eval_v2_execution_adapter_and_contract_preparation
   decision_owner: user
   start_m1_now: false
   note: >-
-    M0 is closed with 21/21 active non-Pile lanes, three-model exact-prefix completion and
-    42 canonical v1f observations. M1 uses the same frozen OLMo/Qwen/SmolLM revisions,
-    Relation V2 synthetic English facts and eval-v2. Training outputs are products of the
-    training stage, not preconditions for it. vngrs and the primary Turkish held-out corpus
-    belong to M2 and do not block M1 preparation. The current local task is limited to making
-    the M1 contract and adapter reviewable; no M1 execution starts until the user explicitly
-    authorizes that final hash-bound contract.
+    M0 and the matched three-model M1 training/eval-v2 family are complete. The user selected
+    OLMo, Qwen and SmolLM as mandatory M2-A/M2-B training models, with no single primary model.
+    The six-file manifest-only tokenizer inventory completed PASS with zero HU writes, closing all
+    three tokenizer asset registries. The first registry/storage discovery pass stopped at
+    HU-incompatible inode syntax. Its corrected retry closed filesystem observations but generic
+    command-output capture truncated the emitted ledger before local extraction. The direct-pipe
+    pass then separated Parquet compressed bytes from full-object bytes, and the authorized repair
+    closed 32/32 LFS identities with canonical registry SHA
+    `b1c80bf78ff40de5c02e14f08082a51cc17cc90a9853028eaf866cb63326e41f`.
+    All passes had zero HU writes and no corpus/object downloads. Storage arithmetic is now closed
+    at a 32 GiB frozen peak with 40 GiB/1,024-inode fresh-preflight requirements. The local staged
+    operator, exact Parquet loader, reviewed HTTPS/tokenizer adapters, atomic evidence chain and
+    typed-failure behavior passed 191 compatible tests. The pre-correction Phase-1 route was
+    stopped before Slurm submission because external preflight/log writes contradicted the sole
+    root. Corrected V1A kept preflight in memory and Slurm logs off filesystem, but its single job
+    `481608` stopped before root creation or network access when the exact HU-home `du` exceeded
+    its 120-second timeout. The V1A authorization is consumed. Frozen V1B changes only that
+    timeout to 300 seconds and added bounded best-effort Slurm-comment status evidence. Its one
+    job `481711` started on `gruenau4` but disappeared before root creation; the comment was lost
+    after controller purge and `sacct` remained unavailable. V1B is operational `NOT_RUN` and its
+    authorization is consumed. V1C then persisted the exact `481836` exception and proved the
+    accepted root still has 104 files / 18,025,945 bytes; historical line serialization still
+    reproduces `120cdd7b...`, while the V1 canonical-JSON validator produced `268ebe81...`.
+    V1C is operational `NOT_RUN` with zero network/object writes and its root is preserved.
+    D0 v2 corrected the inventory serialization and its authorized job `481838` downloaded the
+    first exact 448,718,347-byte Parquet object, but stopped before publication because the prior
+    registry repair misclassified transport object ID `a81097...` as the full-byte SHA. The
+    preserved partial's computed SHA is `d72ae7...`; its Parquet magic and accepted footer/trailer
+    all match. Frozen D0 v3 keeps object ID and computed byte SHA separate, re-downloads rather
+    than reusing V2, requires first-object cross-wave calibration, atomically records computed
+    byte hashes and revalidates them before Parquet row loading. The exact V3 wave was authorized,
+    commit `b7af152139e4a50c323830474a8e862d91291a2b` was pushed and preservation-checked
+    fast-forwarded on HU, and job `481844` materialized all 32 objects / 9,502,315,428 bytes with
+    manifest SHA `bb413e9a...`. It then stopped fail-closed at the mandatory lightweight audit.
+    Terminal failure SHA is `a341e478...`; no split or review packet was created. The V3 code did
+    not persist the audit detail before raising, so the exact contamination/encoding trigger is
+    unresolved. Document 181 records the result. The user has prospectively selected only cleaned
+    OSCAR-2201-derived rows for the main M2 training population; mC4 remains preserved and
+    training-excluded. The first audit-recovery job `481863` read V3 in place and preserved the
+    exact labels: `oscar` has 354,482 documents / 1,553,923,133 UTF-8 bytes and `mc4` has
+    5,317,204 documents / 14,195,860,459 bytes. It stopped before audit because V1 had frozen
+    uppercase `OSCAR`. Document 182 records this case-only mismatch. V1a then completed exact
+    lowercase `oscar` selection in job `481886`: 354,482 documents, 439,906 exact atom pairs,
+    935,276 normalized atom pairs and zero invalid-encoding documents. Its historical flattened
+    gate blocked because ordinary answer/object surfaces were independently blocking; the 256+256
+    bounded examples are all `object:*`. Document 183 preserves the result and limits that claim.
+    Job `481904` executed the frozen fact-pair contract once and completed PASS over all 354,482
+    exact lowercase OSCAR documents: subject-only hits, exact/normalized paired fact hits and
+    `U+FFFD` documents were all zero. The three terminal artifacts are hash-closed in Document
+    184; `sacct` remained unavailable due Munge/SlurmDBD authentication. The later split and
+    review chain closed the exact 344,482/10,000 split and 64/64 usable decision ledger. Phase-2
+    V1 job `481910` preserved a single-character historical inventory failure; V1A job `481980`
+    then passed the corrected inventory, frozen snapshot-manifest cross-check, all three offline
+    tokenizer compatibility gates and all six train/held-out accounting reports. Its terminal
+    final-audit SHA is `3f3d19f...`; no model weight, GPU, training or tokenized-corpus persistence
+    occurred. Phase-2 evidence is complete, while `ready_to_train=false` remains mandatory until
+    the matched three-model M2-A/M2-B training and measurement contract is frozen and separately
+    authorized. Document 192 records the locally implemented exact block operator and its 15-test
+    PASS. Contract `vngrs-m2-oscar-exact-block-materialization-v1`, SHA
+    `f8abbd417e7dd82f524c3691872bb40c4efb9a1988f1920ad363bd1c6cd4dc1c`, was subsequently
+    authorized and consumed once. Commit `9cdf149a...` was pushed/fast-forwarded and CPU job
+    `481990` ran on `gruenau3`, but terminalized after writing only the 250-row fact registry:
+    one 105,994-byte file, zero block files and no terminal manifest. `sacct` remained unavailable
+    and stdout/stderr had been routed to `/dev/null`, so the exact exception is unresolved.
+    Document 195 records the terminal partial result. The root remains immutable/read-only,
+    `ready_to_train=false`, and no reuse or automatic retry is authorized. Document 196 now
+    freezes a separate fresh-root recovery that releases the non-OSCAR population before
+    tokenizer work, streams token blocks with fixture-proven equivalence, and persists progress,
+    traceback, Slurm logs, `/usr/bin/time -v` and exit audits. Its contract SHA is
+    `d49a221a7b1f8b02682330b4d46762cc57140023a5426f0f5ad77b4d10f8e0d9`; execution still requires
+    separate exact user authorization. Document
+    193 additionally records the local six-config generator/validator, exact non-uniform
+    checkpoint callback and authorization-gated three-smoke to six-training DAG fixture PASS.
+    That preparation is also non-executable; parent registry, fact review, real optimizer smoke,
+    evaluation adapter and exact training contract remain open. Document 194 adds exact 60
+    checkpoint model-only binding and a 60-dense/12-full/3-parent-projection eval-v2 matrix, while
+    deliberately leaving `execution_adapter_registered=false` and `ready_to_evaluate=false`.
+    Subsequent reviewed/authorized waves closed fact correction, exact matched blocks, optimizer
+    smoke and the complete six-run one-GPU scientific training family. Array `482232` produced
+    six complete manifests and all 60 checkpoints. CPU finalizer `482233` failed only on
+    lexicographic-versus-numeric checkpoint path order; exact ten-path membership and directory
+    existence pass for every run. Document 218 and frozen contract
+    `vngrs-m2-oscar-finalizer-numeric-order-repair-v1`, SHA
+    `c30efe60dc76e2701434c0f87ba2cb269d8deeda1ccd3f6f84b7c5194b17054e`, define the next single
+    CPU-only fresh-root repair. Authorized job `483682` completed
+    `M2_FINALIZER_NUMERIC_ORDER_REPAIR_PASS`; final audit SHA is
+    `f33605456a5dcc5521a3da2f307f820b38711de0ab3e753ed3b80b6e4e1253f1`, the 6-run/60-checkpoint
+    family manifest SHA is `5c8aba3220f03f9ccdd5e14aad6fff98d11cfcb75ffda53ce16db42a7ddcfaa1`
+    and the 63-state execution-disabled matrix SHA is
+    `82373090047b8e52b064fd443cd007af20656d863e246905cebf6fa86a7ae7a9`. Document 219 records the
+    terminal result. Evaluation/scoring remains unauthorized pending a new frozen contract.
 
 authorization:
   local_repository_changes: require_current_user_instruction
@@ -1181,6 +1930,18 @@ authorization:
   push_or_publication: false
   cleanup_or_deletion: false
   scoped:
+    m2_oscar_exact_block_materialization_v1:
+      status: consumed_terminal_partial_before_block_publication
+      contract_sha256: f8abbd417e7dd82f524c3691872bb40c4efb9a1988f1920ad363bd1c6cd4dc1c
+      implementation_commit: 9cdf149a88a822df123f8af890b489b62a0d1953
+      wave_limit: 1
+      job: "481990"
+      block_files: 0
+      terminal_manifest_present: false
+      automatic_retry_authorized: false
+      resubmission_authorized: false
+      gpu_or_training_authorized: false
+      cleanup_or_deletion_authorized: false
     three_model_scientific_m0:
       status: consumed_by_single_submission
       contract_sha256: 013f6f638176cbfd15fbe65c7d07a9dbb8d0029879e217f65e4e69bbeef765d9
@@ -1385,3 +2146,105 @@ historical_next_decision_record_2026_08_22:
     `src/transfer_vs_relearning/pipeline/presentation.py` with the thin entrypoint
     `scripts/study/build_presentation_bundle.py`; it writes only derived presentation outputs.
     M1 inventory/evaluation, M1/M2 training and cleanup remain separately controlled.
+
+# Current operational override of historical preparation/progress fields above.
+m2_evaluation_current:
+  as_of: "2026-09-05"
+  status: M2_EVAL_V2_COMPLETE_BOOTSTRAP_CORRECTION_PUBLISHED
+  record: documentation/records/evaluation/M2_EVAL_RECOVERY_V1A_TERMINAL_RESULT_2026-09-05.md
+  record_sha256: 188215c47633ac1aedd7281b124eaccda18bac94a94e45e4ef29ebc96604de6d
+  executed_commit: b8230dfb88232182a7c92e9283711c8e6d5f7989
+  consumed_contract_sha256: 65ed0d725a8f2b703d05f863635cceb88e5620a06cbb252d6775498fa8029498
+  jobs: {preflight: 484057, canary: 484058, array: 484059, finalizer: 484060}
+  root: /vol/tmp2/yesildau/vnd_m2_oscar_eval_v2_recovery_v1a
+  source_access: immutable_read_only
+  complete_tasks: 63
+  failed_tasks: 0
+  missing_tasks: 0
+  complete_indices: "0-62"
+  scientific_analysis_produced: true
+  evaluation_family_result_sha256: c04eff5ba1301f5fcd4a318cc3a88d281e389cd05f542e6f6d569826809bcebf
+  executed_scientific_analysis_sha256: 732c9c23ab795bf3212196d582f8300ca6c02dbf6902c489a1d4ecd6eae6e0ca
+  executed_bootstrap_status: superseded_fact_id_overwrite_prompt_order_dependent
+  corrected_bootstrap_status: complete_hu_published_probe_id_pairing_10000_draw_seed42
+  corrected_bootstrap_artifact: artifacts/evaluations/m2_three_model_oscar_v1/dump/corrected_paired_subject_bootstrap.csv
+  corrected_bootstrap_artifact_sha256: e16610d1af87fea1f42a13ae1fcc2bc1e80ee78fe7343f91576858505563750d
+  corrected_family_gate: no_model_passes_all_primary_gates
+  model_primary_gates: {olmo: false, qwen: false, smollm: false}
+  gpu_or_inference_rerun_required: false
+  automatic_retry_authorized: false
+  next_contract: documentation/contracts/evaluation/vngrs-m2-oscar-eval-v2-analysis-correction-v1.md
+  next_contract_sha256: da2f3cb0251ae0bf9abc95e5663cb924988e77c1188dbdba4bc9c46066196b3f
+  next_scope: none_correction_wave_complete
+  next_execution_authorized: false
+  scientific_recovery_contract_ready: false
+  analysis_correction_contract_status: consumed_executed_once_pass_job_484357
+  analysis_correction_output_root: /vol/tmp2/yesildau/vnd_m2_oscar_eval_v2_analysis_correction_v1
+  analysis_correction_resources: {partition: std, cpus: 4, memory: 8G, time: "02:00:00", gpu: false}
+  analysis_correction_preparation_record: documentation/records/evaluation/M2_EVAL_BOOTSTRAP_CORRECTION_PREPARATION_2026-09-05.md
+  analysis_correction_result_record: documentation/records/evaluation/M2_EVAL_BOOTSTRAP_CORRECTION_EXECUTION_RESULT_2026-09-05.md
+  analysis_correction_job: 484357
+  analysis_correction_execution_commit: a4c2e609e494342f043c7b6859d77d9a9483c5e5
+  analysis_correction_input_manifest_sha256: 967063ea706791d2061227bd95bccba34cdd574c33487630a26c00ed51f38319
+  analysis_correction_output_sha256: 7427b11f2f4fd2f5c191b23f6836d97a151a00fdbce755cd545a6aa4982b5043
+  analysis_correction_final_audit_sha256: 6173b4a9a7d46107bc95c169fa9d78133f70899b09a4169c221150148f6e039a
+  analysis_correction_source_inputs_unchanged: true
+  analysis_correction_gpu_used: false
+  analysis_correction_model_load_or_inference: false
+  results_website_plan: documentation/records/evaluation/M2_RESULTS_WEBSITE_AND_THESIS_REPORTING_PLAN_2026-09-05.md
+  results_website_plan_status: implementation_ready_local_no_hu_or_new_scientific_run
+  results_website_implementation_record: documentation/records/evaluation/M2_RESULTS_WEBSITE_AND_THESIS_PACKAGE_IMPLEMENTATION_RESULT_2026-09-05.md
+  results_website_status: complete_verified_published
+  results_website_publication_commit: 677259972bec2b4857800d53b6e8253b3cec68f2
+  results_website_remote_head_verified: true
+  results_explorer_schema: results-explorer-data-v1
+  results_explorer_input_manifest_sha256: 647aa45c4f1fb170c40a62d5ebee81ca3cd404738851d3dcab99f4374522be22
+  results_explorer_artifact_sha256: 3b2249298d01f8a601afa3a66f6bca29cb9469dbeb43c065dd2f45375deba7e9
+  thesis_export_manifest_sha256: d75af6f246c3cd396cb3d765718ebaccc45b9b89de74b18e5c9eefdbdd9f161d
+  recovery_preparation_record: documentation/records/evaluation/M2_EVAL_RECOVERY_PREPARATION_2026-09-04.md
+  recovery_tests: 63_passed_offline
+  source_inventory_sha256: bc930b814634530538c7ec4cb3642ffe1d5eed10e3d6ebe150bc75d3e8ec4839
+  qualification_repair_record: documentation/records/evaluation/M2_GPU_UUID_NATIVE_REPRESENTATION_REPAIR_2026-09-04.md
+  qualification_repair_tests: 49_passed_cpu_only
+  qualification_v1a_result:
+    status: consumed_pass
+    job: 484043
+    implementation_commit: 5430055a76b9ade7c755db24ce1bea4bf3f3752e
+    record: documentation/records/evaluation/M2_GPU_IDENTITY_V1A_PASS_2026-09-04.md
+    audit_sha256: ee2c7f395569c8b37f94e6c4fbc0a82eb5e475f32df695008f0e88591563059f
+    cuda_free_bytes: 66787147776
+    smi_free_bytes: 66787999744
+    model_loads: 0
+    automatic_retry_authorized: false
+  unresolved: []
+  recovery_v1a_execution:
+    status: consumed_complete_63_of_63
+    commit: b8230dfb88232182a7c92e9283711c8e6d5f7989
+    contract_sha256: 65ed0d725a8f2b703d05f863635cceb88e5620a06cbb252d6775498fa8029498
+    jobs: {preflight: 484057, canary: 484058, array: 484059, finalizer: 484060}
+    record: documentation/records/evaluation/M2_EVAL_RECOVERY_V1A_SUBMISSION_2026-09-04.md
+    tests: 64_passed_local_and_hu
+    corpus_mode: exclusive_hash_verified_regular_copy
+    preserved_states: 21
+    automatic_retry_authorized: false
+  recovery_v1_execution:
+    status: consumed_canary_failed_before_model_load
+    jobs: {preflight: 484049, canary: 484050, array: 484051, finalizer: 484052}
+    preflight: pass_exact_source_inventory_reproduced
+    canary: failed_base_verifier_rejects_corpus_symlink
+    stop_marker: present
+    recovered_tasks: 0
+    downstream_jobs: never_started_dependency_dead_not_cancelled
+    record: documentation/records/evaluation/M2_EVAL_RECOVERY_V1_CANARY_SYMLINK_FAILURE_2026-09-04.md
+    automatic_retry_authorized: false
+  gpu_identity_qualification:
+    status: consumed_failed_uuid_unavailable_or_unsupported
+    job: 484040
+    implementation_commit: bde924c4abf44b3878d22e8a860bce10c1ebb047
+    root: /vol/tmp2/yesildau/vnd_m2_oscar_gpu_identity_qualification_v1
+    audit_sha256: 727168aa0acddf24c869c6e9b483508c4051a744133ae027289a9f5eb6747917
+    record: documentation/records/evaluation/M2_GPU_IDENTITY_QUALIFICATION_PREFLIGHT_STOP_2026-09-04.md
+    runtime_lock_path_clarification: user_approved_environment_root_not_bin
+    model_loads: 0
+    memory_samples: 0
+    automatic_retry_authorized: false
