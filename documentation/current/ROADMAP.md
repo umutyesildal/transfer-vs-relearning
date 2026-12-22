@@ -36,18 +36,23 @@ Status: not authorized.
 - record every job, manifest, checkpoint, metric, failure and missing value;
 - produce Max's epoch-level fact-access/retention tables and figures.
 
-## R3 — Freeze the M2 corpus and sibling contract
+## R3 — M2 corpus, sibling contract and scientific training
 
-Status: later; it does not block M1 preparation.
+Status: complete. OSCAR selection/audit/review, three-model token accounting, exact matched blocks,
+fact corrections, optimizer smoke and all six OLMo/Qwen/SmolLM × M2-A/M2-B training runs are
+complete. Sixty precommitted checkpoints exist.
 
-- freeze vngrs revision, shards, quality/provenance, held-out split and token budget;
-- preserve `trwiki-20260601` as cross-domain control;
-- bind M2-A and M2-B to the same selected M1 parent and matched budgets;
-- define controlled Turkish factual re-exposure only for M2-B.
+- preserve every historical failure/recovery root and the successful training root read-only;
+- preserve cleaned OSCAR as the sole main training source and mC4 as excluded evidence;
+- preserve the matched per-arm token/update/checkpoint recipe and corrected M2-B facts;
+- do not rerun, duplicate, clean or delete training artifacts.
 
-## R4 — Execute and compare M2-A/M2-B
+## R4 — Finalize bindings, then evaluate and compare M2-A/M2-B
 
-Status: not authorized.
+Status (2026-09-04): authorized V1B evaluation wave consumed; 21/63 task results complete,
+42 stopped at the GPU memory guard, finalizer INCOMPLETE, no aggregate scientific analysis.
+See `records/evaluation/M2_V1B_TERMINAL_GPU_GATE_AND_RECOVERY_PLAN_2026-09-04.md`.
 
-Run the sibling arms, apply the unchanged eval-v2 bundle, compute the precommitted transfer versus
-relearning contrasts, and generate thesis-ready tables and figures.
+Next: separately authorized metadata-only CUDA/SMI UUID qualification, then a hash-bound recovery
+plan for only the 42 missing evaluations. Preserve all 21 complete results and all failed evidence.
+No scientific retry, rescoring, threshold change or cleanup is implicitly authorized.

@@ -213,3 +213,53 @@ Stop rather than improvise when:
 
 Use `documentation/current/AUTHORITY.md` to find the minimum additional reading set. The preserved
 pre-control-plane instructions are indexed under `documentation/records/workspace-guidance/`.
+
+## Current OSCAR M2 evaluation authority (2026-09-02)
+
+Document 219 records the completed numeric-order finalizer repair: the three-model, two-sibling-arm
+M2 training family is 6/6 complete, all 60 checkpoint manifests are bound, and the frozen source
+matrix has 63 unique scientific states. No evaluation was run by Document 219.
+
+Document 220 and contract `vngrs-m2-oscar-eval-v2-execution-v1` are the current locally prepared,
+frozen, unexecuted evaluation authority; its SHA-256 is
+`582b6b6d5f066f96c9fdbc38b6d34eb9e4d83aa15a45d29e5cf07f1ec22331bd`. The implementation
+corrects one preparation-level measurement gap: the existing M1 evidence has no OSCAR-held-out BPB,
+so the proposed 63-task GPU
+array contains 60 M2 checkpoint tasks plus exactly three M1-parent OSCAR-only completion tasks.
+All existing M1 metrics remain projected without rescoring. The proposed CPU preflight reconstructs
+only the exact 10,000 held-out OSCAR documents under a fresh evaluation root and freezes the three
+M1 endpoint per-probe baseline hashes before M2 scoring. The afterany finalizer stays incomplete on
+any missing/failed task and runs the 10,000-draw seed-42 Transfer/Relearning analysis only at 63/63.
+Preparation does not authorize publication, HU/SSH, Slurm, GPU, model inference, evaluation,
+cleanup or automatic retry. Exact user authorization bound to the final contract SHA-256 and exact
+commit is required.
+
+Document 221 records V1 as operational `NOT_RUN`: preflight `483719` stopped before corpus-row
+loading because the adapter conflated the immutable Parquet root with the separate accepted
+metadata-ledger root. Jobs `483720/483721` never started; the V1 root has four files, zero model
+load and zero evaluation result. V1A is the current frozen, unexecuted single-repair contract; its
+SHA-256 is `e152dab3ecfb3b54540716b0fd0d7046276c0d8d930797757e66f05616786541`.
+It changes only the source-object loader input to the 32-row accepted metadata root, preserves all
+scientific identities/resources/gates, uses fresh root
+`/vol/tmp2/yesildau/vnd_m2_oscar_eval_v2_execution_v1a`, and permits cancellation of only the two
+dependency-dead never-started jobs under separate exact authorization. No V1A publication,
+cancellation, HU/Slurm/GPU, inference, evaluation, cleanup or automatic retry is currently
+authorized.
+
+V1A was subsequently authorized and executed once. CPU preflight `483826` stopped before held-out
+materialization because the adapter received the canonical matrix but read the preparation-config
+shape `config["output"]["root"]`; the matrix field is top-level `output_root`. The V1A root has four
+files / 80,453 bytes, zero task results, zero model loads and zero evaluation. Array `483827` and
+finalizer `483828` never started and remain dependency-dead. The record
+`documentation/records/evaluation/M2_OSCAR_EVAL_V2_V1A_FAILURE_AND_V1B_REPAIR_2026-09-03.md`
+preserves the exact evidence. V1B is the current locally prepared, frozen, unexecuted single schema
+repair; its SHA-256 is `f05ff162e9b5288b693a2e8ad7b0f9b64a3e51b102f12458fa03ffdccfb7b7aa`.
+It changes only that lookup, preserves all scientific identities and resources, and uses
+fresh root `/vol/tmp2/yesildau/vnd_m2_oscar_eval_v2_execution_v1b`. No publication, cancellation,
+HU/Slurm/GPU, inference, evaluation, cleanup or automatic retry is authorized without a new exact
+SHA-bound user authorization.
+
+For the subsequent V1B terminal partial result and current local GPU-identity repair, read
+`documentation/records/evaluation/M2_V1B_TERMINAL_GPU_GATE_AND_RECOVERY_PLAN_2026-09-04.md`.
+The V1B wave is consumed; the previous unexecuted wording above is historical. The next proposed
+step is metadata-only GPU identity qualification, not scientific recovery or another V1B run.
